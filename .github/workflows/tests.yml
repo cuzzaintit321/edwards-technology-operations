@@ -1,4 +1,4 @@
-name: Regression tests
+name: CI
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -11,6 +11,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -r requirements.txt pytest httpx
-      - run: python -m pytest -q tests
-      - run: docker build -t local-ci-test .
+          cache: 'pip'
+      - name: Install dependencies and audit tools
+        run: python -m pip install -r requirements.txt pytest httpx2 ruff bandit pip-audit
+      - name: Lint with ruff
+        run: ruff check app tests
+      - name: Security scan with bandit
+        run: bandit -r app
+      - name: Dependency vulnerability audit
+        run: pip-audit -r requirements.txt
+      - name: Run test suite
+        run: pytest -v tests
+      - name: Validate Compose configuration
+        run: docker compose config --quiet
+      - name: Build container image
+        run: docker build -t local-ci-test .

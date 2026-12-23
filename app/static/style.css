@@ -54,3 +54,36 @@
     min-height:300px;
   }
 }
+
+/* Accessibility: skip link and keyboard focus visibility */
+.skip-link{
+  position:absolute;
+  left:-9999px;
+  top:12px;
+  z-index:100;
+  background:var(--ink);
+  color:#fff;
+  padding:10px 16px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:700;
+}
+
+.skip-link:focus{
+  left:16px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible{
+  outline:2px solid #668d42;
+  outline-offset:3px;
+}
+
+.dark a:focus-visible,
+footer a:focus-visible{
+  outline-color:var(--green);
+}
+
