@@ -2,7 +2,20 @@
 
 # Edwards Technology & Operations
 
+[![Automated checks](https://github.com/cuzzaintit321/edwards-technology-operations/actions/workflows/tests.yml/badge.svg)](https://github.com/cuzzaintit321/edwards-technology-operations/actions/workflows/tests.yml)
+
 A production-oriented **starter** for a small-business technology and operations agency, built with FastAPI, Jinja, SQLite, Docker, and a responsive public site. This is software infrastructure, **not** a registered legal entity or a finished operating business.
+
+## Engineering overview
+
+A small-business web application starter with server-rendered service pages, a validated inquiry workflow and a separate authenticated administration surface. It demonstrates a practical FastAPI/Jinja deployment and persistent SQLite-backed intake without implying an operating agency.
+
+**Source map**
+
+- [`app`](app) — Application and templates.
+- [`business`](business) — Business planning material.
+- [`docker-compose.yml`](docker-compose.yml) — Container configuration.
+- [`tests`](tests) — Regression coverage.
 
 ## Features
 
