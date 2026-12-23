@@ -2,17 +2,29 @@ services:
   agency:
     build: .
     restart: unless-stopped
+    init: true
     ports:
       - "127.0.0.1:8120:8000"
-    env_file: .env
+    env_file:
+      - path: .env
+        required: false
     volumes:
       - agency_data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
     security_opt:
       - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 256m
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
       interval: 30s
       timeout: 5s
+      start_period: 10s
       retries: 3
+
 volumes:
   agency_data:

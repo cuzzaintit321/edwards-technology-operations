@@ -3,6 +3,10 @@
 *.sqlite*
 __pycache__/
 .pytest_cache/
+.ruff_cache/
 .venv/
 *.pyc
+*.bak
+.coverage
+htmlcov/
 .DS_Store
